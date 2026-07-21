@@ -50,11 +50,12 @@ export function setupPelangganCommands(bot) {
 
         const sfName = row['SF Name'] ? String(row['SF Name']).trim() : 'Tanpa SF Name';
         const ndem = row['NDEM'] ? String(row['NDEM']).trim() : 'Tanpa NDEM';
+        const customerName = row['Customer Name'] ? String(row['Customer Name']).trim() : 'Tanpa Nama';
 
         if (!groupedData[sfName]) {
           groupedData[sfName] = [];
         }
-        groupedData[sfName].push({ ndem, pots });
+        groupedData[sfName].push({ customerName, ndem, pots });
       }
 
       const sfNamesSorted = Object.keys(groupedData).sort((a, b) => a.localeCompare(b));
@@ -71,6 +72,7 @@ export function setupPelangganCommands(bot) {
           const item = items[i];
           const isLast = (i === items.length - 1);
           
+          messageText += `├ Customer: ${item.customerName}\n`;
           messageText += `├ NDEM: ${item.ndem}\n`;
           if (isLast) {
             messageText += `└ POTS: ${item.pots !== '-' ? `<code>${item.pots}</code>` : '-'}\n`;
